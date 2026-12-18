@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agi Takagi — Sedang Hiatus | Takagi Academy</title>
+  <meta name="description" content="Ruang pribadi Agi Takagi — sebelumnya rumah bagi LMS & portofolio. Saat ini sedang mengambil jeda sejenak untuk kembali dengan versi terbaik." />
+  <link rel="canonical" href="https://takagiacademy.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Agi Takagi" />
+  <meta property="og:title" content="Agi Takagi — Sedang Hiatus" />
+  <meta property="og:description" content="Saat ini gue sedang hiatus, suatu saat gue akan kembali dengan versi terbaik gue." />
+  <meta property="og:url" content="https://takagiacademy.com/" />
+  <meta property="og:image" content="https://takagiacademy.com/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait titik 3D Agi Takagi di atas panggung bundar bertuliskan AGI TAKAGI" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agi Takagi — Sedang Hiatus" />
+  <meta name="twitter:description" content="Saat ini gue sedang hiatus, suatu saat gue akan kembali dengan versi terbaik gue." />
+  <meta name="twitter:image" content="https://takagiacademy.com/assets/img/og-image.png" />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/data/agi-bust.bin" as="fetch" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css?ver=1.0.0" />
+</head>
+<body>
+  <div class="stage-wrap" aria-hidden="true">
+    <canvas id="stage-canvas"></canvas>
+  </div>
+
+  <div class="hud">
+    <header class="hud-top">
+      <a class="brand" href="/" aria-label="Agi Takagi — Beranda">
+        <img class="brand-mark" src="/assets/img/logo-mark.webp" width="20" height="20" alt="" />
+        <span>Agi Takagi</span>
+        <span class="brand-status">/ hiatus</span>
+      </a>
+
+      <nav class="hud-links" aria-label="Aksi cepat">
+        <button type="button" class="hud-link" data-voice-toggle>Pesan Suara</button>
+        <button type="button" class="hud-link" id="motion-toggle">Gerak: Aktif</button>
+        <a
+          class="hud-link"
+          href="https://wa.me/6281222513708?text=Halo%20Agi%20Takagi%2C%20saya%20mampir%20dari%20takagiacademy.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >WhatsApp</a>
+      </nav>
+    </header>
+
+    <main class="hud-main" id="content">
+      <h1 class="hero-title">Educator, builder, &amp; digital creator.</h1>
+      <p class="hero-copy">
+        Dulunya ruang ini rumah bagi LMS dan portofolio gue. Sekarang gue lagi ambil jeda sejenak buat nyusun ulang energi dan karya—sampai waktunya balik lagi dengan versi yang lebih matang.
+      </p>
+
+      <div class="hero-actions">
+        <a
+          class="btn-pill"
+          href="https://wa.me/6281222513708?text=Halo%20Agi%20Takagi%2C%20saya%20mampir%20dari%20takagiacademy.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Hubungi WhatsApp
+        </a>
+
+        <button type="button" class="btn-voice" data-voice-toggle data-playing="false">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span id="voice-btn-label">Putar pesan suara</span>
+        </button>
+      </div>
+
+      <blockquote class="voice-quote" id="voice-quote" data-active="false">
+        “Saat ini gue sedang hiatus, suatu saat gw akan kembali dengan versi terbaik gue.”
+      </blockquote>
+
+      <audio id="hiatus-audio" preload="metadata" src="/assets/audio/agi-hiatus.mp3"></audio>
+    </main>
+
+    <footer class="hud-bottom">
+      <span>takagiacademy.com</span>
+      <span class="hint-desktop">Geser kursor atau klik patung untuk dengar suara</span>
+    </footer>
+  </div>
+
+  <script src="/assets/js/scene.js?ver=1.0.0" defer></script>
+</body>
+</html>

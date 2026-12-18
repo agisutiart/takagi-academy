@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Agi Takagi Monogram">
+  <!-- Brushed Titanium Isometric Stem -->
+  <path fill="#8e9299" d="M 38 518 L 468 270 C 504 249 548 249 584 270 L 724 351 C 760 372 776 408 776 452 L 776 948 C 776 984 742 996 712 979 L 558 890 C 526 871 512 838 512 798 L 512 552 L 288 681 C 254 700 212 700 178 681 L 38 600 C 6 581 6 537 38 518 Z"/>
+  <!-- Warm Studio Bone Isometric Top Bar -->
+  <path fill="#e4e4e0" fill-opacity="0.88" d="M 294 306 L 728 56 C 764 35 808 35 844 56 L 994 143 C 1024 160 1024 202 994 219 L 560 469 C 524 490 480 490 444 469 L 294 382 C 264 365 264 323 294 306 Z"/>
+  <!-- Pure Specular Overlap Facet (Signature Takagi Intersection) -->
+  <path fill="#ffffff" d="M 310 361 L 468 270 C 504 249 548 249 584 270 L 711 344 L 560 469 C 524 490 480 490 444 469 Z"/>
+</svg>

@@ -1,0 +1,406 @@
+/* Agi Takagi — 1-Page Architectural Point-Cloud Hero (takagiacademy.com) */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/archivo-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --bg-room: #0c0c0d;
+  --ink-bone: #f3f3f0;
+  --ink-muted: rgba(243, 243, 240, 0.72);
+  --ink-faint: rgba(243, 243, 240, 0.48);
+  --pill-bg: #f3f3f0;
+  --pill-ink: #0c0c0d;
+  --pill-ghost-bg: rgba(243, 243, 240, 0.07);
+  --pill-ghost-border: rgba(243, 243, 240, 0.22);
+  --gutter: clamp(18px, 2.2vw, 30px);
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-room);
+  color: var(--ink-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+@media (max-width: 860px), (max-height: 600px) {
+  html,
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Interactive 3D Stage Canvas */
+.stage-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#stage-canvas:active {
+  cursor: grabbing;
+}
+
+/* HUD Overlay */
+.hud {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--gutter);
+  pointer-events: none;
+}
+
+.hud a,
+.hud button {
+  pointer-events: auto;
+}
+
+:where(.hud a, .hud button):focus-visible {
+  outline: 2px solid var(--ink-bone);
+  outline-offset: 4px;
+}
+
+/* Top Monospace Bar (matching andreysol.in) */
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-bone);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 200ms ease-out;
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-1px);
+}
+
+.brand-status {
+  color: var(--ink-faint);
+  margin-inline-start: 4px;
+}
+
+.hud-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin: 0;
+  font: inherit;
+  color: var(--ink-bone);
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.84;
+  transition: opacity 150ms ease-out;
+}
+
+.hud-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Left Editorial Copy Column */
+.hud-main {
+  margin-block: auto;
+  padding-block: clamp(24px, 5vh, 48px);
+  width: min(370px, 31vw);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.hero-copy {
+  margin: 14px 0 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+/* Action Row: White Pill CTA + Voice Note Control */
+.hero-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.btn-pill:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 22px rgba(243, 243, 240, 0.16);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--pill-ghost-bg);
+  border: 1px solid var(--pill-ghost-border);
+  color: var(--ink-bone);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.btn-voice:hover {
+  background: rgba(243, 243, 240, 0.13);
+  border-color: rgba(243, 243, 240, 0.42);
+}
+
+.btn-voice:active {
+  transform: scale(0.97);
+}
+
+.btn-voice[data-playing="true"] {
+  background: rgba(243, 243, 240, 0.16);
+  border-color: var(--ink-bone);
+}
+
+/* Equalizer Bars inside Voice Pill */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  width: 13px;
+}
+
+.eq-bars span {
+  display: block;
+  width: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  height: 4px;
+  transition: height 120ms ease-out;
+}
+
+.eq-bars span:nth-child(2) {
+  height: 9px;
+}
+.eq-bars span:nth-child(3) {
+  height: 6px;
+}
+.eq-bars span:nth-child(4) {
+  height: 11px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-voice[data-playing="true"] .eq-bars span {
+    animation: eqPulse 0.65s ease-in-out infinite alternate;
+  }
+  .btn-voice[data-playing="true"] .eq-bars span:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .btn-voice[data-playing="true"] .eq-bars span:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .btn-voice[data-playing="true"] .eq-bars span:nth-child(4) {
+    animation-delay: 0.08s;
+  }
+}
+
+@keyframes eqPulse {
+  0% {
+    height: 3px;
+  }
+  100% {
+    height: 12px;
+  }
+}
+
+/* Spoken Quote Transcript Caption */
+.voice-quote {
+  margin: 16px 0 0;
+  padding-inline-start: 11px;
+  border-inline-start: 1px solid rgba(243, 243, 240, 0.24);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  max-width: 39ch;
+  transition: color 250ms ease, border-color 250ms ease;
+}
+
+.voice-quote[data-active="true"] {
+  color: var(--ink-bone);
+  border-inline-start-color: var(--ink-bone);
+}
+
+/* Subtle Bottom Monospace Footer Line */
+.hud-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hud-main > * {
+    animation: hudRise 0.65s cubic-bezier(0.2, 0.7, 0.1, 1) 0.12s both;
+  }
+  .hud-main > :nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .hud-main > :nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .hud-main > :nth-child(4) {
+    animation-delay: 0.35s;
+  }
+}
+
+@keyframes hudRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tablet & Mobile Responsive Layout — Keeps 3D Sculpture Clear on Top and Copy Anchored Below */
+@media (max-width: 860px) {
+  .hud-main {
+    width: 100%;
+    max-width: 440px;
+    margin-top: min(50svh, 410px);
+    margin-bottom: 12px;
+    padding-block: 16px 8px;
+    background: linear-gradient(180deg, rgba(12, 12, 13, 0) 0%, rgba(12, 12, 13, 0.86) 22%, rgba(12, 12, 13, 0.96) 100%);
+  }
+
+  .hud-links {
+    gap: 14px;
+  }
+
+  .brand-status {
+    display: none;
+  }
+
+  .hud-bottom .hint-desktop {
+    display: none;
+  }
+}
